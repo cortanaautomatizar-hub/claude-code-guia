@@ -1,0 +1,14 @@
+/* Âmbar do ícone da extensão como cor de destaque. */
+:root {
+  --sl-color-accent-low: #3a2a12;
+  --sl-color-accent: #c98a2c;
+  --sl-color-accent-high: #f3d29e;
+}
+:root[data-theme='light'] {
+  --sl-color-accent-low: #f6e3c4;
+  --sl-color-accent: #9a5f0c;
+  --sl-color-accent-high: #4a2e06;
+}
+.meta-topico { color: var(--sl-color-gray-3); font-size: var(--sl-text-sm); }
+details.flashcard { border: 1px solid var(--sl-color-gray-5); padding: 0.6rem 0.9rem; margin: 0.5rem 0; }
+details.flashcard summary { cursor: pointer; font-weight: 600; }

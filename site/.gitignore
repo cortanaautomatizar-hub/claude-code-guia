@@ -1,0 +1,6 @@
+dist/
+.astro/
+node_modules/
+.vercel/
+# Gerado a partir de ../content por scripts/sync-content.mjs
+src/content/docs/*/
