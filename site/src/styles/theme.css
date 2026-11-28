@@ -413,3 +413,23 @@ details.flashcard[open] summary ~ * , details.flashcard[open] { text-indent: 0; 
 @media print {
   header.header { background: none; color: #000; }
 }
+
+/* ---------- Fora das linhas: Catálogo ---------- */
+/* Bloco neutro no menu: sem cor de linha, porque não é uma linha da rede. */
+.diagrama-extras { margin-top: 0.5rem; padding-top: 0.9rem; border-top: 1px solid var(--sl-color-hairline); }
+.diagrama-extras ul { list-style: none; margin: 0; padding: 0; }
+.diagrama-extras a {
+  display: block; padding: 0.32rem 0.25rem; border-radius: 4px;
+  font-size: 0.95rem; font-weight: 800; color: var(--sl-color-white); text-decoration: none;
+}
+.diagrama-extras a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.diagrama-extras a.atual { color: var(--sl-color-text-accent); }
+
+.catalogo-selos { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.25rem 0 0.5rem; }
+.selo {
+  display: inline-block; padding: 0.05rem 0.5rem; border: 1px solid var(--sl-color-hairline); border-radius: 6px;
+  font-size: 0.78rem; font-weight: 700; color: var(--sl-color-gray-2); letter-spacing: 0.01em;
+}
+.selo-oficial { border-color: var(--l1); color: var(--sl-color-text-accent); }
+.catalogo-meta { font-size: 0.86rem; color: var(--sl-color-gray-3); }
+.catalogo-meta a { color: var(--sl-color-text-accent); }

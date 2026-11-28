@@ -66,6 +66,17 @@ Princípios:
 - Nada de tokens, chaves, e-mails ou dados pessoais em exemplos: use `${MINHA_VAR}`, `<usuário>` e `exemplo.com`.
 - Português do Brasil, direto e prático: o que é, quando usar, exemplo, armadilhas.
 
+## Adicionar ao catálogo
+
+O catálogo (página `/catalogo/` do site) lista skills, plugins, servidores MCP e ferramentas úteis. Cada item é um arquivo `content/pt-br/catalogo/<slug>.md`; copie o modelo de [.claude/skills/catalogar/modelo.md](.claude/skills/catalogar/modelo.md).
+
+- `tipo`: `skill` | `plugin` | `mcp` | `subagente` | `comando` | `hook` | `ferramenta`
+- `categoria`: `fluxo` | `desenvolvimento` | `design` | `dados` | `documentacao` | `integracao` | `seguranca` | `produtividade`
+- `topicos`: ids dos tópicos relacionados (`extensoes/mcp`); o build falha se o tópico não existir ou se a `fonte` já estiver em outro item.
+- O resumo e o corpo seguem as mesmas regras de conteúdo dos tópicos. Em "Cuidados", diga que permissões o item pede.
+
+Com o Claude Code, `/catalogar <link>` faz tudo isso e valida. Para um link da documentação oficial, o mesmo comando atualiza o tópico correspondente.
+
 ## Adicionar um template
 
 1. Coloque o arquivo em `templates/files/`. Placeholders usam `{{chave}}`; `${VAR}` passa intacto porque é sintaxe do Claude Code.

@@ -6,6 +6,7 @@ import Roundel from './Roundel.astro';
 
 const { sidebar } = Astro.locals.starlightRoute;
 const linhas = sidebar.filter((e) => e.type === 'group');
+const extras = sidebar.filter((e) => e.type === 'link');
 ---
 <SidebarPersister>
   <nav class="diagrama" aria-label="Linhas do guia">
@@ -31,5 +32,16 @@ const linhas = sidebar.filter((e) => e.type === 'group');
       </section>
     ))}
   </nav>
+  {extras.length > 0 && (
+    <nav class="diagrama-extras" aria-label="Fora das linhas">
+      <ul>
+        {extras.map((e) => e.type === 'link' && (
+          <li>
+            <a href={e.href} aria-current={e.isCurrent ? 'page' : undefined} class:list={{ atual: e.isCurrent }}>{e.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )}
 </SidebarPersister>
 <div class="md:sl-hidden"><MobileMenuFooter /></div>

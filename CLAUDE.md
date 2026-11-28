@@ -25,6 +25,7 @@ Site (`cd site`):
 - Mensagens do inspetor nunca incluem o valor de um segredo.
 - Conteúdo: escrito com palavras próprias, com `fonte` oficial e `revisadoEm` atualizados; sem dados pessoais.
 - Strings de UI passam por `vscode.l10n.t`.
+- Catálogo (`content/pt-br/catalogo/<slug>.md`): schema `catalogItem` em `src/content/schema.ts`, validado no `build:content` e publicado no site em `/catalogo/` pelo sync. Para registrar um item ou atualizar um tópico a partir da doc oficial, use `/catalogar <link ou resumo>`.
 - Novo campo no frontmatter de `content/`: atualize `src/content/schema.ts` (extensão) e `site/scripts/sync-content.mjs` + `site/src/content.config.ts` (site).
 
 ## Site

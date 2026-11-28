@@ -61,3 +61,60 @@ for (const { id } of secoes) {
   }
 }
 console.log(`✔ ${total} tópicos sincronizados em src/content/docs`);
+
+// Catálogo: uma página só (/catalogo/), agrupada por categoria. A validação fica no build da raiz.
+const CATEGORIAS = {
+  fluxo: 'Fluxo de trabalho',
+  desenvolvimento: 'Desenvolvimento',
+  design: 'Design',
+  dados: 'Dados',
+  documentacao: 'Documentação',
+  integracao: 'Integrações',
+  seguranca: 'Segurança',
+  produtividade: 'Produtividade',
+};
+const TIPOS = { skill: 'Skill', plugin: 'Plugin', mcp: 'MCP', subagente: 'Subagente', comando: 'Comando', hook: 'Hook', ferramenta: 'Ferramenta' };
+
+const titulos = new Map();
+for (const { id } of secoes) {
+  for (const file of (await readdir(path.join(out, id))).filter((f) => f.endsWith('.md'))) {
+    const fm = parse(/^---\n([\s\S]*?)\n---/.exec(await readFile(path.join(out, id, file), 'utf8'))[1]);
+    titulos.set(`${id}/${file.replace(/\.md$/, '')}`, fm.title);
+  }
+}
+
+const catDir = path.join(src, 'catalogo');
+const itens = [];
+for (const file of (await readdir(catDir).catch(() => [])).filter((f) => f.endsWith('.md')).sort()) {
+  const m = /^---\n([\s\S]*?)\n---\n?([\s\S]*)$/.exec((await readFile(path.join(catDir, file), 'utf8')).replace(/\r\n/g, '\n'));
+  if (!m) throw new Error(`catalogo/${file}: sem frontmatter`);
+  itens.push({ ...parse(m[1]), body: m[2].trim() });
+}
+
+function renderItem(it) {
+  const selos = [`<span class="selo">${TIPOS[it.tipo] ?? esc(it.tipo)}</span>`];
+  if (it.oficial) selos.push('<span class="selo selo-oficial">Oficial</span>');
+  if (it.status && it.status !== 'ativo') selos.push(`<span class="selo">${esc(it.status)}</span>`);
+  const parts = [`### ${esc(it.nome)}`, '', `<p class="catalogo-selos">${selos.join(' ')}</p>`, '', esc(it.resumo), ''];
+  if (it.instalacao) parts.push('```bash', it.instalacao, '```', '');
+  if (it.body) parts.push(it.body.replace(/^(#{1,3}) /gm, '#### '), '');
+  const rel = (it.topicos ?? []).filter((t) => titulos.has(t)).map((t) => `[${titulos.get(t)}](/${t}/)`);
+  const meta = [`[Fonte ↗](${it.fonte})`, ...(rel.length ? [`no guia: ${rel.join(', ')}`] : []), `revisado em ${it.revisadoEm.split('-').reverse().join('/')}`];
+  parts.push(`<p class="catalogo-meta">${meta.join(' · ')}</p>`, '');
+  return parts.join('\n');
+}
+
+const corpo = [
+  'Skills, plugins, servidores MCP e ferramentas que valem a pena, com resumo próprio e link para a fonte. Itens de terceiros não são endossados pela Anthropic nem pelo guia: leia o que cada um pede de permissão antes de instalar.',
+  '',
+];
+if (itens.length === 0) corpo.push(':::note\nO catálogo ainda está vazio.\n:::');
+for (const [id, label] of Object.entries(CATEGORIAS)) {
+  const grupo = itens.filter((i) => i.categoria === id).sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+  if (grupo.length) corpo.push(`## ${label}`, '', ...grupo.map(renderItem));
+}
+await rm(path.join(out, 'catalogo'), { recursive: true, force: true });
+await mkdir(path.join(out, 'catalogo'), { recursive: true });
+const catFront = stringify({ title: 'Catálogo', description: 'Skills, plugins, MCPs e ferramentas para o Claude Code, com resumo em português.', prev: false, next: false });
+await writeFile(path.join(out, 'catalogo', 'index.md'), `---\n${catFront}---\n\n${corpo.join('\n')}\n`);
+console.log(`✔ ${itens.length} ${itens.length === 1 ? "item" : "itens"} no catálogo`);

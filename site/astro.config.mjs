@@ -39,10 +39,14 @@ export default defineConfig({
         },
       },
       lastUpdated: false,
-      sidebar: secoes.map((/** @type {{id: string, label: string}} */ s) => ({
-        label: s.label,
-        items: [{ autogenerate: { directory: s.id } }],
-      })),
+      sidebar: [
+        ...secoes.map((/** @type {{id: string, label: string}} */ s) => ({
+          label: s.label,
+          items: [{ autogenerate: { directory: s.id } }],
+        })),
+        // Fora das linhas: o Sidebar.astro mostra links de topo como bloco neutro.
+        { label: 'Catálogo', link: '/catalogo/' },
+      ],
     }),
   ],
 });
