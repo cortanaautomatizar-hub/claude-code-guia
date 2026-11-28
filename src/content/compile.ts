@@ -19,6 +19,8 @@ export class ContentError extends Error {
 function createRenderer(): MarkdownIt {
   // html: false → qualquer HTML cru no Markdown vira texto. É a base da segurança da webview.
   const md = new MarkdownIt({ html: false, linkify: true, typographer: false });
+  // Sem links "fuzzy": senão CLAUDE.md, AGENTS.md e SKILL.md viram links (.md é o domínio da Moldávia).
+  md.linkify.set({ fuzzyLink: false });
 
   const defaultLinkOpen =
     md.renderer.rules.link_open ?? ((tokens, idx, opts, _env, self) => self.renderToken(tokens, idx, opts));

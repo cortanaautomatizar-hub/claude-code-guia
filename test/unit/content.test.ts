@@ -31,6 +31,12 @@ describe('compileTopic', () => {
     expect(topic.minutos).toBeGreaterThanOrEqual(1);
   });
 
+  it('não transforma nomes de arquivo .md em links', () => {
+    const { topic } = compileTopic('x.md', 'a', 'b', valid.replace('<script>', 'CLAUDE.md e SKILL.md <script>'));
+    expect(topic.html).toContain('CLAUDE.md e SKILL.md');
+    expect(topic.html).not.toContain('href="http://CLAUDE.md"');
+  });
+
   it('escapa HTML cru (base da segurança da webview)', () => {
     const { topic } = compileTopic('x.md', 'a', 'b', valid);
     expect(topic.html).not.toContain('<script>');
