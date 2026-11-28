@@ -1,6 +1,6 @@
 ---
 title: Plugins
-description: Instalar de um marketplace pacotes com skills, subagentes, hooks e servidores MCP, escolher o escopo e manter atualizado.
+description: Instalar pacotes de skills, subagentes, hooks e MCP, escolher marketplace e escopo, manter atualizado e revisar antes de confiar.
 ordem: 5
 nivel: intermediario
 fonte: https://code.claude.com/docs/pt/discover-plugins
@@ -12,7 +12,13 @@ checklist:
   - Escolher o escopo certo para um plugin do time
   - Desligar um plugin sem desinstalar
   - Dizer em qual arquivo a instalação fica registrada
+  - Diferenciar marketplace oficial, da comunidade e de terceiros
+  - Revisar hooks, MCP e bin/ de um plugin antes de instalar
 flashcards:
+  - p: Qual o nome do marketplace da comunidade da Anthropic na hora de instalar?
+    r: claude-community (o repositório se chama anthropics/claude-plugins-community).
+  - p: As regras de permissão do settings.json bloqueiam um hook de plugin?
+    r: Não. Elas controlam as ferramentas que o Claude chama, não o código que o plugin executa sozinho.
   - p: O que um plugin pode trazer?
     r: Skills, subagentes, hooks, servidores MCP e comandos, tudo num pacote só.
   - p: Onde fica registrado um plugin instalado no escopo de projeto?
@@ -41,13 +47,29 @@ Configurar cada peça à mão funciona para o seu projeto. O plugin serve para *
 
 ### Marketplaces
 
-Um marketplace é um catálogo de plugins guardado num repositório ou numa pasta. O oficial, `claude-plugins-official`, já vem adicionado na primeira sessão. Para adicionar outro:
+Um marketplace é um catálogo de plugins guardado num repositório ou numa pasta. Para adicionar um:
 
 ```text
 /plugin marketplace add dono/repositorio
 ```
 
 Também aceita uma URL Git, um caminho local ou o endereço de um `marketplace.json`. Não confunda com claude.com/marketplace, que é outra coisa.
+
+### Os marketplaces da Anthropic
+
+| Marketplace (nome para instalar) | Repositório | O que tem | Já vem adicionado? |
+|---|---|---|---|
+| `claude-plugins-official` | `anthropics/claude-plugins-official` | Plugins de parceiros e outros autores, mais um conjunto mantido pela Anthropic (ex.: `commit-commands`, `code-review`, os plugins de [inteligência de código](inteligencia-de-codigo.md)) | Sim, na primeira sessão no terminal |
+| `claude-community` | `anthropics/claude-plugins-community` | Plugins de terceiros enviados à Anthropic | Não |
+
+Para usar o da comunidade, adicione e instale com o **nome do marketplace**, não o do repositório:
+
+```text
+/plugin marketplace add anthropics/claude-plugins-community
+/plugin install nome-do-plugin@claude-community
+```
+
+Qualquer outro marketplace é de **terceiros**: a Anthropic não revisa o conteúdo. O antigo `claude-code-plugins` foi descontinuado.
 
 ### Instalar
 
@@ -94,13 +116,38 @@ claude plugin install nome@marketplace --scope project
 
 Organizações podem ir além pelas configurações gerenciadas: forçar a instalação de um plugin, permitir só certos marketplaces ou bloquear instalações.
 
-## Cuidados
+## Segurança e confiança
 
-- **Permissões:** o plugin roda com os seus privilégios de usuário. Os hooks e os servidores MCP dele executam código na sua máquina. Leia o painel de instalação e, para plugins de terceiros, o repositório.
+Um plugin roda **com os seus privilégios de usuário**, e a Anthropic não controla nem consegue verificar o conteúdo dele, nem no marketplace oficial. O que ele pode executar na sua máquina:
+
+- **Hooks** e **monitores**: comandos de shell em eventos ou em segundo plano;
+- **Servidores MCP e LSP**: processos que sobem com a sessão;
+- **Pasta `bin/`**: entra no `PATH` do Bash enquanto o plugin está ligado;
+- **Skills, comandos e subagentes**: texto que entra no contexto do Claude e orienta o que ele faz.
+
+As [regras de permissão](../configuracao/settings-e-permissoes.md) controlam as ferramentas que o **Claude** chama. Elas **não** controlam o código que o plugin roda sozinho, como um hook.
+
+### Antes de instalar
+
+1. Veja de onde vem o marketplace: `claude plugin marketplace list`.
+2. No painel `/plugin`, leia a seção do que **será instalado** e abra o repositório do plugin.
+3. No repositório, leia `hooks/hooks.json`, `.mcp.json` e a pasta `bin/`: é ali que está o código que roda sozinho.
+4. Depois de instalar, `claude plugin details nome` mostra tudo o que o plugin trouxe.
+5. Se não confiar mais, `claude plugin uninstall nome` e remova também o marketplace.
+
+A atualização automática pode trocar arquivos depois que você revisou. Em marketplaces de terceiros, que vêm sem atualização automática, deixe assim.
+
+### Na organização
+
+Pelas configurações gerenciadas, o administrador pode permitir ou bloquear marketplaces, forçar plugins ligados, impedir o carregamento de plugins por pasta local (`--plugin-dir`) e acrescentar um aviso próprio na tela de instalação.
+
+## Outros cuidados
+
 - **Contexto:** cada plugin ligado acrescenta os nomes das suas skills e subagentes a toda mensagem, e os servidores MCP dele sobem em toda sessão. Desligue o que não usa.
 - **Nuvem:** sessões na nuvem não carregam plugins dos escopos de usuário e local. Veja [trabalho remoto e na nuvem](../fluxos/trabalho-remoto.md).
 - **Máquina corporativa:** a política da organização pode bloquear marketplaces ou instalações. Se um plugin não aparecer, confira a aba **Erros** antes de insistir.
 
-## Próximo passo
+## Próximos passos
 
-Para empacotar suas próprias skills e hooks num plugin, veja o guia oficial [Criar um plugin](https://code.claude.com/docs/pt/plugins/create).
+- Dar ao Claude diagnósticos e navegação de código de verdade: [inteligência de código](inteligencia-de-codigo.md).
+- Empacotar suas próprias skills e hooks: [criar e publicar plugins](criar-plugins.md).
