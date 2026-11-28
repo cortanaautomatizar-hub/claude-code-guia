@@ -25,7 +25,7 @@ Procure a `fonte` (sem barra final) e o `nome` em `content/pt-br/catalogo/`. Se 
 Copie o formato de [modelo.md](modelo.md) para `content/pt-br/catalogo/<slug>.md` (slug kebab-case do nome).
 - `tipo`: skill | plugin | mcp | subagente | comando | hook | ferramenta.
 - `categoria`: fluxo | desenvolvimento | design | dados | documentacao | integracao | seguranca | produtividade. Na dúvida, a que descreve **para que serve**, não como é feito.
-- `topicos`: ids `<secao>/<slug>` dos tópicos do guia que explicam o mecanismo (ex.: um MCP → `extensoes/mcp`). Liste com `Glob content/pt-br/*/*.md`.
+- `topicos`: ids `<secao>/<slug>` dos tópicos do guia que explicam o mecanismo (ex.: um MCP → `extensoes/mcp`; um plugin → `extensoes/plugins`). Liste com `Glob content/pt-br/*/*.md`.
 - `oficial: true` só se for publicado pela Anthropic.
 - `instalacao`: um comando de uma linha, copiado da fonte; omita se não houver.
 - `adicionadoEm` e `revisadoEm`: a data de hoje.

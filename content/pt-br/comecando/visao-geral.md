@@ -61,6 +61,7 @@ Uma assinatura do Claude ou uma conta no Anthropic Console. O terminal e as exte
 | Hooks | Ações automáticas e garantidas em eventos | [Hooks](../automacao/hooks.md) |
 | MCP | Acesso a ferramentas e dados externos | [MCP](../extensoes/mcp.md) |
 | Subagentes | Assistentes especializados com contexto próprio | [Subagentes](../extensoes/subagentes.md) |
+| Plugins | Pacotes prontos com várias dessas peças, instalados de um marketplace | [Plugins](../extensoes/plugins.md) |
 
 ## Seu papel
 

@@ -6,7 +6,7 @@ resumo: "Biblioteca de skills que impõe um método de trabalho: brainstorming, 
 fonte: https://github.com/obra/superpowers
 oficial: false
 instalacao: "/plugin install superpowers@claude-plugins-official"
-topicos: [extensoes/skills, fluxos/fluxos-comuns, automacao/hooks]
+topicos: [extensoes/plugins, extensoes/skills, fluxos/fluxos-comuns, automacao/hooks]
 tags: [tdd, planejamento, debugging, code-review, worktrees]
 status: ativo
 adicionadoEm: 2026-11-28
