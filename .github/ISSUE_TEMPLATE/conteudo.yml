@@ -1,0 +1,21 @@
+name: Correção de conteúdo
+description: Um tópico está desatualizado, incorreto ou confuso
+labels: [conteudo]
+body:
+  - type: input
+    id: topico
+    attributes:
+      label: Tópico
+      placeholder: "ex.: Hooks"
+    validations:
+      required: true
+  - type: textarea
+    id: problema
+    attributes:
+      label: O que está errado ou confuso?
+    validations:
+      required: true
+  - type: input
+    id: fonte
+    attributes:
+      label: Fonte que comprova (link da doc oficial)

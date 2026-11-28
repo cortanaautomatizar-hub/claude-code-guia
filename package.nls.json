@@ -1,0 +1,14 @@
+{
+  "ext.displayName": "Guia Claude Code (não oficial)",
+  "ext.description": "Guia em português do Claude Code dentro do VS Code: tópicos, templates de CLAUDE.md/skills/hooks/MCP, inspetor do .claude/ e estudo ativo.",
+  "container.title": "Guia Claude Code",
+  "view.topics": "Tópicos",
+  "view.project": "Este projeto",
+  "welcome.project": "Abra uma pasta para inspecionar a configuração do Claude Code dela.\n[Abrir pasta](command:vscode.openFolder)",
+  "category": "Guia Claude Code",
+  "cmd.openTopic": "Abrir tópico",
+  "cmd.search": "Buscar no guia",
+  "cmd.scaffold": "Criar arquivo do Claude Code…",
+  "cmd.inspect": "Inspecionar configuração do projeto",
+  "cmd.resetProgress": "Zerar progresso de estudo"
+}

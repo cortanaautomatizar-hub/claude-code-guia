@@ -1,0 +1,13 @@
+# Ordem das seções na barra lateral. Cada id é uma pasta com tópicos .md.
+- id: comecando
+  label: Começando
+- id: fundamentos
+  label: Fundamentos
+- id: configuracao
+  label: Configuração
+- id: extensoes
+  label: Extensões
+- id: automacao
+  label: Automação
+- id: fluxos
+  label: Fluxos de trabalho

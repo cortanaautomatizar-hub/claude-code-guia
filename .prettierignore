@@ -1,0 +1,5 @@
+dist/
+content/
+templates/
+test/fixtures/
+package-lock.json

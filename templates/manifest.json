@@ -1,0 +1,82 @@
+[
+  {
+    "id": "claude-md",
+    "label": "CLAUDE.md",
+    "description": "Instruções permanentes que o Claude lê no início de cada sessão",
+    "topic": "fundamentos/claude-md",
+    "placeholders": [],
+    "files": [
+      { "src": "files/CLAUDE.md", "dest": { "project": "CLAUDE.md", "user": ".claude/CLAUDE.md" } }
+    ]
+  },
+  {
+    "id": "settings",
+    "label": "settings.json",
+    "description": "Permissões e preferências compartilhadas (versione no git)",
+    "topic": "configuracao/settings-e-permissoes",
+    "placeholders": [],
+    "files": [
+      { "src": "files/settings.json", "dest": { "project": ".claude/settings.json", "user": ".claude/settings.json" } }
+    ]
+  },
+  {
+    "id": "skill",
+    "label": "Skill",
+    "description": "Receita reutilizável que o Claude usa sozinho ou via /nome",
+    "topic": "extensoes/skills",
+    "placeholders": [
+      { "key": "nome", "prompt": "Nome da skill (vira o comando /nome)", "pattern": "^[a-z0-9][a-z0-9-]*$", "patternMessage": "Use letras minúsculas, números e hífens (ex.: revisar-pr)" },
+      { "key": "descricao", "prompt": "O que a skill faz e quando usar", "default": "Descreva o que a skill faz e quando o Claude deve usá-la" }
+    ],
+    "files": [
+      { "src": "files/SKILL.md", "dest": { "project": ".claude/skills/{{nome}}/SKILL.md", "user": ".claude/skills/{{nome}}/SKILL.md" } }
+    ]
+  },
+  {
+    "id": "agent",
+    "label": "Subagente",
+    "description": "Especialista com contexto, ferramentas e prompt próprios",
+    "topic": "extensoes/subagentes",
+    "placeholders": [
+      { "key": "nome", "prompt": "Nome do subagente", "pattern": "^[a-z0-9][a-z0-9-]*$", "patternMessage": "Use letras minúsculas, números e hífens (ex.: revisor-codigo)" },
+      { "key": "descricao", "prompt": "Quando o Claude deve delegar para ele", "default": "Use quando precisar revisar código recém-alterado" }
+    ],
+    "files": [
+      { "src": "files/agent.md", "dest": { "project": ".claude/agents/{{nome}}.md", "user": ".claude/agents/{{nome}}.md" } }
+    ]
+  },
+  {
+    "id": "command",
+    "label": "Comando (/nome)",
+    "description": "Prompt salvo que você dispara digitando /nome",
+    "topic": "extensoes/comandos",
+    "placeholders": [
+      { "key": "nome", "prompt": "Nome do comando", "pattern": "^[a-z0-9][a-z0-9-]*$", "patternMessage": "Use letras minúsculas, números e hífens (ex.: changelog)" },
+      { "key": "descricao", "prompt": "Descrição curta (aparece no menu /)", "default": "Descreva o comando" }
+    ],
+    "files": [
+      { "src": "files/command.md", "dest": { "project": ".claude/commands/{{nome}}.md", "user": ".claude/commands/{{nome}}.md" } }
+    ]
+  },
+  {
+    "id": "hook-proteger-arquivos",
+    "label": "Hook: proteger arquivos sensíveis",
+    "description": "PreToolUse que bloqueia edição de .env, chaves e lockfiles",
+    "topic": "automacao/hooks",
+    "placeholders": [],
+    "files": [
+      { "src": "files/proteger-arquivos.mjs", "dest": { "project": ".claude/hooks/proteger-arquivos.mjs" } },
+      { "src": "files/settings-hook.json", "dest": { "project": ".claude/settings.json" } }
+    ]
+  },
+  {
+    "id": "mcp",
+    "label": ".mcp.json",
+    "description": "Servidores MCP do projeto, com segredos vindos de variáveis de ambiente",
+    "topic": "extensoes/mcp",
+    "placeholders": [],
+    "files": [
+      { "src": "files/mcp.json", "dest": { "project": ".mcp.json" } }
+    ]
+  }
+]

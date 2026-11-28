@@ -1,0 +1,172 @@
+{
+  "name": "claude-code-guia",
+  "displayName": "%ext.displayName%",
+  "description": "%ext.description%",
+  "version": "0.1.0",
+  "publisher": "cortana-automatizar",
+  "license": "MIT",
+  "private": true,
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cortana-automatizar/claude-code-guia"
+  },
+  "bugs": {
+    "url": "https://github.com/cortana-automatizar/claude-code-guia/issues"
+  },
+  "engines": {
+    "vscode": "^1.95.0",
+    "node": ">=20"
+  },
+  "categories": [
+    "Education",
+    "Snippets",
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "claude code",
+    "claude",
+    "ia",
+    "guia",
+    "pt-br",
+    "mcp",
+    "hooks",
+    "skills"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "workspaceContains:.claude",
+    "workspaceContains:CLAUDE.md",
+    "workspaceContains:.mcp.json"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "ccGuia",
+          "title": "%container.title%",
+          "icon": "media/activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "ccGuia": [
+        {
+          "id": "ccGuia.topics",
+          "name": "%view.topics%"
+        },
+        {
+          "id": "ccGuia.project",
+          "name": "%view.project%"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "ccGuia.project",
+        "contents": "%welcome.project%"
+      }
+    ],
+    "commands": [
+      {
+        "command": "ccGuia.openTopic",
+        "title": "%cmd.openTopic%",
+        "category": "%category%"
+      },
+      {
+        "command": "ccGuia.search",
+        "title": "%cmd.search%",
+        "category": "%category%",
+        "icon": "$(search)"
+      },
+      {
+        "command": "ccGuia.scaffold",
+        "title": "%cmd.scaffold%",
+        "category": "%category%",
+        "icon": "$(new-file)"
+      },
+      {
+        "command": "ccGuia.inspect",
+        "title": "%cmd.inspect%",
+        "category": "%category%",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "ccGuia.resetProgress",
+        "title": "%cmd.resetProgress%",
+        "category": "%category%"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "ccGuia.search",
+          "when": "view == ccGuia.topics",
+          "group": "navigation"
+        },
+        {
+          "command": "ccGuia.scaffold",
+          "when": "view == ccGuia.project",
+          "group": "navigation@1"
+        },
+        {
+          "command": "ccGuia.inspect",
+          "when": "view == ccGuia.project",
+          "group": "navigation@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "ccGuia.openTopic",
+          "when": "false"
+        }
+      ]
+    },
+    "jsonValidation": [
+      {
+        "fileMatch": [
+          "**/.claude/settings.json",
+          "**/.claude/settings.local.json"
+        ],
+        "url": "https://json.schemastore.org/claude-code-settings.json"
+      }
+    ]
+  },
+  "scripts": {
+    "build:content": "tsx scripts/build-content.mts",
+    "build:ext": "node esbuild.mjs",
+    "build": "npm run build:content && npm run build:ext",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "test:integration": "npm run build && vscode-test",
+    "package": "vsce package --no-dependencies",
+    "vscode:prepublish": "npm run build:content && node esbuild.mjs --production"
+  },
+  "devDependencies": {
+    "@types/markdown-it": "^14.1.2",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^20.17.0",
+    "@types/vscode": "1.95.0",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
+    "markdown-it": "^14.1.0",
+    "prettier": "^3.10.1",
+    "tsx": "^4.23.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^4.0.0",
+    "yaml": "^2.9.0",
+    "zod": "^4.0.0"
+  },
+  "dependencies": {
+    "jsonc-parser": "^3.3.1",
+    "minisearch": "^7.2.0"
+  }
+}
