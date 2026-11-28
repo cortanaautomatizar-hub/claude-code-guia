@@ -17,7 +17,8 @@ const destinos = [
   <nav class="embarque print:hidden" aria-label="Próximas estações">
     {destinos.map(({ rel, link, linha }) => {
       const baldeacao = linha && aqui && linha.n !== aqui.n;
-      const rotulo = rel === 'prev' ? 'Estação anterior' : baldeacao ? `Baldeação · Linha ${linha.n}` : 'Próxima estação';
+      // Destino fora das linhas (ex.: Catálogo): não é uma estação.
+      const rotulo = rel === 'prev' ? 'Estação anterior' : !linha ? 'Fim da rede · ver também' : baldeacao ? `Baldeação · Linha ${linha.n}` : 'Próxima estação';
       return (
         <a href={link.href} rel={rel} class:list={['embarque-link', `embarque-${rel}`, linha && `linha-${linha.n}`]}>
           {linha && <Roundel n={linha.n} size="sm" />}
