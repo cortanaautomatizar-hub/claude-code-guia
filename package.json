@@ -9,10 +9,10 @@
   "icon": "media/icon.png",
   "repository": {
     "type": "git",
-    "url": "https://github.com/cortana-automatizar/claude-code-guia"
+    "url": "https://github.com/cortanaautomatizar-hub/claude-code-guia"
   },
   "bugs": {
-    "url": "https://github.com/cortana-automatizar/claude-code-guia/issues"
+    "url": "https://github.com/cortanaautomatizar-hub/claude-code-guia/issues"
   },
   "engines": {
     "vscode": "^1.95.0",

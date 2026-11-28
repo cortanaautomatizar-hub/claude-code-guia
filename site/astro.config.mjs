@@ -16,7 +16,7 @@ export default defineConfig({
       defaultLocale: 'root',
       locales: { root: { label: 'Português', lang: 'pt-BR' } },
       favicon: '/favicon.svg',
-      social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/cortana-automatizar/claude-code-guia' }],
+      social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/cortanaautomatizar-hub/claude-code-guia' }],
       customCss: [
         '@fontsource-variable/overpass',
         '@fontsource-variable/overpass-mono',

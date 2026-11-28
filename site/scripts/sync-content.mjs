@@ -8,7 +8,7 @@ import { parse, stringify } from 'yaml';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const src = path.resolve(here, '../../content/pt-br');
 const out = path.resolve(here, '../src/content/docs');
-const REPO = 'https://github.com/cortana-automatizar/claude-code-guia';
+const REPO = 'https://github.com/cortanaautomatizar-hub/claude-code-guia';
 
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 

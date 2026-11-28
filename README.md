@@ -15,7 +15,7 @@ Aprenda e configure o **Claude Code** sem sair do VS Code, em português.
 
 **Por arquivo `.vsix`**, sem precisar de administrador (útil em máquinas corporativas):
 
-1. Baixe o `.vsix` da [página de releases](https://github.com/cortana-automatizar/claude-code-guia/releases).
+1. Baixe o `.vsix` da [página de releases](https://github.com/cortanaautomatizar-hub/claude-code-guia/releases).
 2. No VS Code: `Extensões` → `…` → `Instalar do VSIX…`, ou no terminal:
    ```bash
    code --install-extension claude-code-guia-0.1.0.vsix
