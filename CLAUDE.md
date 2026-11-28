@@ -1,12 +1,18 @@
 # Guia Claude Code: instruções para agentes
 
-Extensão VS Code (TypeScript, esbuild) que ensina e inspeciona configurações do Claude Code. Público e conteúdo em pt-BR.
+Guia do Claude Code em pt-BR com duas superfícies sobre o mesmo conteúdo (`content/pt-br/`, fonte única):
+- Extensão VS Code (TypeScript, esbuild) na raiz: guia, templates e inspetor do `.claude/`.
+- Site estático (Astro Starlight) em `site/`, projeto npm separado.
 
 ## Comandos
+Extensão (raiz):
 - `npm run build`: conteúdo + bundle (rode antes de F5 ou dos testes de integração)
 - `npm test`: vitest (unitários, rápidos)
 - `npm run lint && npm run typecheck`
 - `npm run test:integration`: VS Code real com test/fixtures/projeto-quebrado
+
+Site (`cd site`):
+- `npm run dev` / `npm run build`: rodam `sync` antes (converte `../content/pt-br` para `src/content/docs/`)
 
 ## Arquitetura
 - Lógica pura sem `import 'vscode'`: `src/content/`, `src/inspector/{scanner,rules,json,gitconfig}.ts`, `src/scaffold/manifest.ts`, `src/util/`. Teste tudo isso no vitest.
@@ -19,3 +25,10 @@ Extensão VS Code (TypeScript, esbuild) que ensina e inspeciona configurações 
 - Mensagens do inspetor nunca incluem o valor de um segredo.
 - Conteúdo: escrito com palavras próprias, com `fonte` oficial e `revisadoEm` atualizados; sem dados pessoais.
 - Strings de UI passam por `vscode.l10n.t`.
+- Novo campo no frontmatter de `content/`: atualize `src/content/schema.ts` (extensão) e `site/scripts/sync-content.mjs` + `site/src/content.config.ts` (site).
+
+## Site
+- Nunca edite `site/src/content/docs/<secao>/`: é gerado pelo sync e ignorado pelo git. Edite `content/pt-br/`.
+- Identidade visual (metrô: seções = linhas, tópicos = estações) está em `DESIGN.md`; público e restrições em `PRODUCT.md`. Siga os tokens `--lN`, não invente cores.
+- Manter busca (Pagefind), tema claro/escuro e acessibilidade AA do Starlight; marcar o guia como não oficial.
+- `site/` fica fora do eslint/prettier da raiz e do `.vsix` (`.vscodeignore`).
