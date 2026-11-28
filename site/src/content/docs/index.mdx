@@ -1,32 +1,10 @@
 ---
 title: Guia Claude Code
-description: Aprenda e configure o Claude Code em português, do primeiro comando aos hooks.
+description: Aprenda e configure o Claude Code em português, do primeiro comando aos hooks. Guia comunitário, não oficial.
 template: splash
-hero:
-  tagline: Aprenda e configure o Claude Code em português, do primeiro comando aos hooks e ao modo headless.
-  actions:
-    - text: Começar
-      link: /comecando/visao-geral/
-      icon: right-arrow
-    - text: Extensão para VS Code
-      link: https://github.com/cortana-automatizar/claude-code-guia#instalação
-      icon: external
-      variant: minimal
+pagefind: false
 ---
 
-import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+import Home from '../../components/Home.astro';
 
-## Por onde ir
-
-<CardGrid>
-  <LinkCard title="Começando" description="O que é o Claude Code, instalação (sem administrador) e a primeira sessão." href="/comecando/visao-geral/" />
-  <LinkCard title="Fundamentos" description="CLAUDE.md, memória e o diretório .claude/: o que vai para o git e o que é só seu." href="/fundamentos/claude-md/" />
-  <LinkCard title="Configuração" description="Settings, precedência e regras de permissão allow, ask e deny." href="/configuracao/settings-e-permissoes/" />
-  <LinkCard title="Extensões" description="Comandos, skills, subagentes e servidores MCP." href="/extensoes/comandos/" />
-  <LinkCard title="Automação" description="Hooks que sempre rodam e o modo headless para scripts e CI." href="/automacao/hooks/" />
-  <LinkCard title="Fluxos de trabalho" description="Explorar, planejar, implementar, verificar e commitar." href="/fluxos/fluxos-comuns/" />
-</CardGrid>
-
-:::note[Projeto comunitário]
-Este guia não tem vínculo com a Anthropic. "Claude" e "Claude Code" são marcas da Anthropic. Cada tópico cita a documentação oficial, que é sempre a referência final.
-:::
+<Home />

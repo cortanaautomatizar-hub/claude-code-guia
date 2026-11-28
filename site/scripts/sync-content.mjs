@@ -9,33 +9,30 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const src = path.resolve(here, '../../content/pt-br');
 const out = path.resolve(here, '../src/content/docs');
 const REPO = 'https://github.com/cortana-automatizar/claude-code-guia';
-const NIVEL = { basico: '🟢 Básico', intermediario: '🟡 Intermediário', avancado: '🔴 Avançado' };
 
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const dataBR = (iso) => iso.split('-').reverse().join('/');
 
 /** `[x](../secao/slug.md#a)` → `[x](/secao/slug/#a)`; `[x](slug.md)` → mesma seção. */
 function rewriteLinks(body, secao) {
   return body.replace(/\]\((?:\.\/)?(?:\.\.\/([a-z0-9-]+)\/)?([a-z0-9-]+)\.md(#[^)]*)?\)/g, (_m, s, slug, hash = '') => `](/${s ?? secao}/${slug}/${hash})`);
 }
 
+const minutos = (fm, body) => Math.max(1, Math.ceil(`${fm.resumo} ${body}`.split(/\s+/).length / 200));
+
 function render(fm, body, secao) {
-  const words = `${fm.resumo} ${body}`.split(/\s+/).length;
   const parts = [
-    `<p class="meta-topico">${NIVEL[fm.nivel]} · ${Math.max(1, Math.ceil(words / 200))} min de leitura · revisado em ${dataBR(fm.revisadoEm)} · <a href="${fm.fonte}">fonte oficial ↗</a></p>`,
-    '',
     `:::tip[Em 30 segundos]\n${fm.resumo}\n:::`,
     '',
     rewriteLinks(body.trim(), secao),
   ];
   if (fm.checklist?.length) {
-    parts.push('', '## Depois deste tópico eu consigo…', '', ...fm.checklist.map((c) => `- [ ] ${c}`));
+    parts.push('', '## Exercícios: depois desta estação eu consigo…', '', ...fm.checklist.map((c) => `- [ ] ${c}`));
   }
   if (fm.flashcards?.length) {
     parts.push('', '## Teste-se', '', ...fm.flashcards.map((c) => `<details class="flashcard"><summary>${esc(c.p)}</summary>${esc(c.r)}</details>`));
   }
   if (fm.templates?.length) {
-    parts.push('', `:::note[Crie no seu projeto]\nA [extensão do VS Code](${REPO}#instalação) gera este arquivo pronto, comentado e sem sobrescrever o que já existe.\n:::`);
+    parts.push('', `:::note[Mão na massa]\nA [extensão do VS Code](${REPO}#instalação) gera este arquivo pronto, comentado e sem sobrescrever o que já existe.\n:::`);
   }
   return parts.join('\n') + '\n';
 }
@@ -50,7 +47,15 @@ for (const { id } of secoes) {
     const m = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(text.replace(/\r\n/g, '\n'));
     if (!m) throw new Error(`${id}/${file}: sem frontmatter`);
     const fm = parse(m[1]);
-    const front = stringify({ title: fm.title, description: fm.description, sidebar: { order: fm.ordem } });
+    const front = stringify({
+      title: fm.title,
+      description: fm.description,
+      sidebar: { order: fm.ordem },
+      nivel: fm.nivel,
+      minutos: minutos(fm, m[2]),
+      revisadoEm: fm.revisadoEm,
+      fonte: fm.fonte,
+    });
     await writeFile(path.join(out, id, file), `---\n${front}---\n\n${render(fm, m[2], id)}`);
     total++;
   }

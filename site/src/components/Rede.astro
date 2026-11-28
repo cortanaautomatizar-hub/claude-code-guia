@@ -1,0 +1,25 @@
+---
+// Mapa da rede: as 6 linhas e as 12 estações. É uma lista de navegação estilizada, não uma imagem.
+import { getRede } from '../lib/rede';
+import Roundel from './Roundel.astro';
+const rede = await getRede();
+---
+<nav class="rede" aria-label="Mapa do guia: linhas e estações">
+  <ol class="rede-linhas">
+    {rede.map((linha) => (
+      <li class:list={['rede-linha', `linha-${linha.n}`]}>
+        <a class="rede-nome" href={linha.estacoes[0]?.href}>
+          <Roundel n={linha.n} />
+          <span><span class="sr-only">Linha {linha.n}: </span>{linha.label}</span>
+        </a>
+        <ol class="rede-estacoes">
+          {linha.estacoes.map((e) => (
+            <li class="rede-estacao">
+              <a href={e.href}><span class="no" aria-hidden="true"></span><span class="rede-rotulo">{e.title}</span></a>
+            </li>
+          ))}
+        </ol>
+      </li>
+    ))}
+  </ol>
+</nav>

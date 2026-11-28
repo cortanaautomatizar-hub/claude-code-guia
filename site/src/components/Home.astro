@@ -1,0 +1,45 @@
+---
+import Rede from './Rede.astro';
+const REPO = 'https://github.com/cortana-automatizar/claude-code-guia';
+---
+<section class="abertura">
+  <div class="abertura-texto">
+    <h1 id="_top">Guia Claude Code</h1>
+    <p class="abertura-lede">
+      O Claude Code em português, do primeiro comando aos hooks. Seis linhas, doze estações: escolha por onde embarcar ou siga a ordem.
+    </p>
+    <div class="abertura-acoes">
+      <a class="botao botao-primario" href="/comecando/visao-geral/">Embarcar na Linha 1</a>
+      <a class="botao" href={`${REPO}#instalação`}>Extensão para VS Code</a>
+    </div>
+    <p class="abertura-nota">Projeto comunitário, sem vínculo com a Anthropic. Cada estação cita a documentação oficial e a data em que foi revisada.</p>
+  </div>
+  <Rede />
+</section>
+
+<section class="legenda" aria-labelledby="legenda-titulo">
+  <h2 id="legenda-titulo">Como ler uma estação</h2>
+  <dl class="legenda-lista">
+    <div><dt><span class="simbolo simbolo-resumo" aria-hidden="true"></span>Em 30 segundos</dt><dd>A resposta curta, antes do detalhe. Se é só isso que você precisa, pode parar aí.</dd></div>
+    <div><dt><span class="simbolo simbolo-corpo" aria-hidden="true"></span>O trajeto</dt><dd>O que é, quando usar, exemplos para copiar e as armadilhas comuns.</dd></div>
+    <div><dt><span class="simbolo simbolo-exercicio" aria-hidden="true"></span>Exercícios</dt><dd>O que você consegue fazer depois da estação, e flashcards para fixar.</dd></div>
+    <div><dt><span class="simbolo simbolo-mao" aria-hidden="true"></span>Mão na massa</dt><dd>Quando a estação ensina um arquivo, a extensão do VS Code cria ele no seu projeto.</dd></div>
+  </dl>
+</section>
+
+<section class="extensao" aria-labelledby="extensao-titulo">
+  <div>
+    <h2 id="extensao-titulo">Leve o guia para dentro do VS Code</h2>
+    <p>A extensão traz as mesmas estações offline e vai além da leitura:</p>
+    <ul>
+      <li><strong>Cria os arquivos</strong>: CLAUDE.md, skills, subagentes, hooks e <code>.mcp.json</code> a partir de modelos comentados, sem sobrescrever nada.</li>
+      <li><strong>Inspeciona o projeto</strong>: aponta JSON inválido, subagentes que o Claude Code vai ignorar, segredos expostos e arquivos pessoais fora do <code>.gitignore</code>.</li>
+      <li><strong>Guarda seu progresso</strong>: status de cada estação e exercícios marcados.</li>
+    </ul>
+  </div>
+  <div class="extensao-instalar">
+    <p class="extensao-passo">Sem permissão de administrador:</p>
+    <pre><code>code --install-extension claude-code-guia-0.1.0.vsix</code></pre>
+    <a class="botao" href={`${REPO}/releases`}>Baixar o .vsix</a>
+  </div>
+</section>

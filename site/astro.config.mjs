@@ -17,7 +17,27 @@ export default defineConfig({
       locales: { root: { label: 'Português', lang: 'pt-BR' } },
       favicon: '/favicon.svg',
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/cortana-automatizar/claude-code-guia' }],
-      customCss: ['./src/styles/theme.css'],
+      customCss: [
+        '@fontsource-variable/overpass',
+        '@fontsource-variable/overpass-mono',
+        './src/styles/theme.css',
+      ],
+      components: {
+        SiteTitle: './src/components/SiteTitle.astro',
+        Sidebar: './src/components/Sidebar.astro',
+        PageTitle: './src/components/PageTitle.astro',
+        Pagination: './src/components/Pagination.astro',
+      },
+      expressiveCode: {
+        themes: ['github-dark-default', 'github-light-default'],
+        styleOverrides: {
+          borderRadius: '6px',
+          codeFontFamily: 'var(--sl-font-mono)',
+          uiFontFamily: 'var(--sl-font)',
+          borderColor: 'var(--sl-color-hairline)',
+          frames: { frameBoxShadowCssValue: 'none' },
+        },
+      },
       lastUpdated: false,
       sidebar: secoes.map((/** @type {{id: string, label: string}} */ s) => ({
         label: s.label,

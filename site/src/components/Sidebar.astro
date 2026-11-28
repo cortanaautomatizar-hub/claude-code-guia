@@ -1,0 +1,35 @@
+---
+// O menu é o diagrama das linhas: cada grupo é uma linha, cada link uma estação.
+import MobileMenuFooter from 'virtual:starlight/components/MobileMenuFooter';
+import SidebarPersister from '@astrojs/starlight/components/SidebarPersister.astro';
+import Roundel from './Roundel.astro';
+
+const { sidebar } = Astro.locals.starlightRoute;
+const linhas = sidebar.filter((e) => e.type === 'group');
+---
+<SidebarPersister>
+  <nav class="diagrama" aria-label="Linhas do guia">
+    {linhas.map((linha, i) => (
+      <section class:list={['diagrama-linha', `linha-${i + 1}`]}>
+        <h2 class="diagrama-nome">
+          <Roundel n={i + 1} size="sm" />
+          <span><span class="sr-only">Linha {i + 1}: </span>{linha.label}</span>
+        </h2>
+        <ol class="diagrama-estacoes">
+          {linha.entries.map((e) =>
+            e.type === 'link' && (
+              <li class:list={['diagrama-estacao', { atual: e.isCurrent }]}>
+                <a href={e.href} aria-current={e.isCurrent ? 'page' : undefined}>
+                  <span class="no" aria-hidden="true"></span>
+                  <span class="diagrama-rotulo">{e.label}</span>
+                  {e.isCurrent && <span class="voce-esta-aqui">você está aqui</span>}
+                </a>
+              </li>
+            ),
+          )}
+        </ol>
+      </section>
+    ))}
+  </nav>
+</SidebarPersister>
+<div class="md:sl-hidden"><MobileMenuFooter /></div>

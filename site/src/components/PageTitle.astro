@@ -1,0 +1,41 @@
+---
+// Placa da estação: círculo da linha + nome, e logo abaixo a tira da linha com "você está aqui".
+import { getRede, linhaDoCaminho, NIVEL, dataBR } from '../lib/rede';
+import Roundel from './Roundel.astro';
+
+const { entry } = Astro.locals.starlightRoute;
+const data = entry.data as typeof entry.data & { nivel?: string; minutos?: number; revisadoEm?: string; fonte?: string };
+const rede = await getRede();
+const linha = linhaDoCaminho(rede, Astro.url.pathname);
+const atual = linha?.estacoes.findIndex((e) => Astro.url.pathname.startsWith(e.href)) ?? -1;
+---
+{linha ? (
+  <div class:list={['estacao-cabeca', `linha-${linha.n}`]}>
+    <div class="placa">
+      <Roundel n={linha.n} size="lg" />
+      <h1 id="_top">{data.title}</h1>
+    </div>
+    <nav class="tira" aria-label={`Linha ${linha.n}, ${linha.label}: estação ${atual + 1} de ${linha.estacoes.length}`}>
+      <span class="tira-nome">Linha {linha.n}<span class="sep" aria-hidden="true"></span>{linha.label}</span>
+      <ol class="tira-estacoes">
+        {linha.estacoes.map((e, i) => (
+          <li class:list={{ atual: i === atual, passada: i < atual }}>
+            {i === atual
+              ? <span aria-current="page"><span class="no" aria-hidden="true"></span>{e.title}</span>
+              : <a href={e.href}><span class="no" aria-hidden="true"></span>{e.title}</a>}
+          </li>
+        ))}
+      </ol>
+    </nav>
+    {data.nivel && (
+      <p class="estacao-meta">
+        <span class:list={['nivel', `nivel-${data.nivel}`]}>{NIVEL[data.nivel]}</span>
+        {data.minutos && <span>{data.minutos} min de leitura</span>}
+        {data.revisadoEm && <span>revisado em {dataBR(data.revisadoEm)}</span>}
+        {data.fonte && <a href={data.fonte}>documentação oficial ↗</a>}
+      </p>
+    )}
+  </div>
+) : (
+  entry.data.template !== 'splash' && <h1 id="_top">{entry.data.title}</h1>
+)}

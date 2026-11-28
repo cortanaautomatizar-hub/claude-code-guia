@@ -1,0 +1,6 @@
+---
+// Círculo numerado da linha, como nas placas do metrô.
+interface Props { n: number; size?: 'sm' | 'md' | 'lg' }
+const { n, size = 'md' } = Astro.props;
+---
+<span class:list={['roundel', `roundel-${size}`, `linha-${n}`]} aria-hidden="true">{n}</span>
