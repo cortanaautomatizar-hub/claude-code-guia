@@ -4,9 +4,20 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # Acompanham engines.vscode (^1.95) e o Node do CI/VS Code: subir só junto com o engines, à mão.
+      - dependency-name: '@types/vscode'
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
+      # Major precisa ser compatível com o typescript-eslint: subir à mão.
+      - dependency-name: 'typescript'
+        update-types: ['version-update:semver-major']
     groups:
+      # Só minor/patch juntos. Majors (ex.: markdown-it, vitest) chegam em PRs separados, para testar um de cada vez.
       dev:
         dependency-type: development
+        update-types: ['minor', 'patch']
   - package-ecosystem: github-actions
     directory: /
     schedule:
