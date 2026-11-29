@@ -2,7 +2,7 @@
 
 Aprenda e configure o **Claude Code** sem sair do VS Code, em português.
 
-- 📚 **Guia navegável:** 12 tópicos, do básico aos hooks e ao modo headless, offline e com busca.
+- 📚 **Guia navegável:** 17 tópicos em 6 seções, do básico aos hooks e ao modo headless, mais um catálogo de plugins recomendados. Offline e com busca.
 - 🧩 **Templates:** crie `CLAUDE.md`, skills, subagentes, comandos, hooks, `settings.json` e `.mcp.json` a partir de modelos comentados. Nenhum arquivo existente é sobrescrito.
 - 🔍 **Inspetor do `.claude/`:** mostra o que o projeto tem configurado e aponta problemas reais, com link para a explicação no guia.
 - ✅ **Estudo ativo:** status por tópico, checklist "depois deste tópico eu consigo…" e flashcards, com o progresso sincronizado pelo Settings Sync.

@@ -31,7 +31,7 @@ Sucesso para quem visita o site:
 
 ## Capabilities and Constraints
 
-- 12 tópicos em 6 seções (Começando, Fundamentos, Configuração, Extensões, Automação, Fluxos de trabalho). A ordem vem de `content/pt-br/secoes.yaml`.
+- 17 tópicos em 6 seções, mais o catálogo de plugins (Começando, Fundamentos, Configuração, Extensões, Automação, Fluxos de trabalho). A ordem vem de `content/pt-br/secoes.yaml`.
 - Cada tópico tem: nível (básico, intermediário ou avançado), tempo de leitura, data de revisão, fonte oficial, resumo, corpo, checklist, flashcards e, opcionalmente, um template que a extensão gera.
 - Busca (Pagefind), navegação lateral e tema claro/escuro vêm do Starlight e precisam continuar funcionando.
 - Sem backend, login ou analytics.
@@ -45,7 +45,7 @@ Sucesso para quem visita o site:
 
 ## Evidence on Hand
 
-- Conteúdo real: `content/pt-br/**` (12 tópicos revisados em 28/11/2026).
+- Conteúdo real: `content/pt-br/**` (17 tópicos e o catálogo, revisados em 28/11/2026).
 - Não há depoimentos, número de usuários, estrelas nem métricas. **Não inventar.**
 
 ## Product Principles
