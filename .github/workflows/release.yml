@@ -1,4 +1,5 @@
-# Publica quando uma tag vX.Y.Z é enviada. Requer os secrets VSCE_PAT (Marketplace) e OVSX_PAT (Open VSX).
+# Publica quando uma tag vX.Y.Z é enviada. Sempre cria o GitHub Release com o .vsix.
+# Marketplace e Open VSX são opcionais: rodam só se os secrets VSCE_PAT / OVSX_PAT existirem.
 name: Release
 
 on:
@@ -12,6 +13,9 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     environment: release
+    env:
+      VSCE_PAT: ${{ secrets.VSCE_PAT }}
+      OVSX_PAT: ${{ secrets.OVSX_PAT }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,15 +28,15 @@ jobs:
       - run: npm run lint && npm run typecheck && npm test
       - run: xvfb-run -a npm run test:integration
       - run: npx vsce package --no-dependencies
-      - name: VS Code Marketplace
-        run: npx vsce publish --no-dependencies --packagePath *.vsix
-        env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
-      - name: Open VSX
-        run: npx --yes ovsx@1.4.0 publish *.vsix
-        env:
-          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+      # GitHub Release primeiro: é o canal principal e não depende de conta nas lojas.
       - name: Release no GitHub
         run: gh release create "$GITHUB_REF_NAME" *.vsix --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}
+      # Lojas só rodam se o secret existir; sem ele o passo é pulado, sem falhar o job.
+      - name: VS Code Marketplace
+        if: env.VSCE_PAT != ''
+        run: npx vsce publish --no-dependencies --packagePath *.vsix
+      - name: Open VSX
+        if: env.OVSX_PAT != ''
+        run: npx --yes ovsx@1.4.0 publish *.vsix

@@ -11,8 +11,6 @@ Aprenda e configure o **Claude Code** sem sair do VS Code, em português.
 
 ## Instalação
 
-**Pelo Marketplace:** procure "Guia Claude Code" na aba de extensões do VS Code. Também está no [Open VSX](https://open-vsx.org), para VSCodium, Cursor e similares.
-
 **Por arquivo `.vsix`**, sem precisar de administrador (útil em máquinas corporativas):
 
 1. Baixe o `.vsix` da [página de releases](https://github.com/cortanaautomatizar-hub/claude-code-guia/releases).
